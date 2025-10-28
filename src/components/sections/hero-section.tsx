@@ -23,6 +23,7 @@ export default function HeroSection() {
             height={100}
             priority
             src="/logo.png"
+            style={{ height: "auto" }}
             width={600}
           />
         </motion.div>

@@ -9,8 +9,11 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Architectural Portfolio",
-  description: "Contemporary architectural design studio",
+  title: "arquitectos",
+  description: "bfj arquitectos",
+  icons: {
+    icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
+  },
 };
 
 export default function RootLayout({

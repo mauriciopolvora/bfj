@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Header from "./Header";
-import AtelierSection from "./sections/AtelierSection";
-import ContactSection from "./sections/ContactSection";
-import HeroSection from "./sections/HeroSection";
-import ProjectsSection from "./sections/ProjectsSection";
-import PublicationsSection from "./sections/PublicationsSection";
+import AtelierSection from "./sections/atelier-section";
+import ContactSection from "./sections/contact-section";
+import HeroSection from "./sections/hero-section";
+import ProjectsSection from "./sections/projects-section";
+import PublicationsSection from "./sections/publication-section";
+import Header from "./header";
 
 export default function FullPageScroll() {
   const [isHeaderVisible, setIsHeaderVisible] = useState(false);

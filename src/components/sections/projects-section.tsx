@@ -1,5 +1,7 @@
 "use client";
 
+import ProjectPopover from "@/components/project-popover";
+import type { Project } from "@/data/content";
 import { projects } from "@/data/content";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -9,10 +11,12 @@ const ANIMATION_STAGGER_DELAY = 0.02;
 const DRAG_MULTIPLIER = 1.5;
 
 export default function ProjectsSection() {
-  const scrollContainerRef = useRef<HTMLButtonElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!scrollContainerRef.current) {
@@ -56,6 +60,11 @@ export default function ProjectsSection() {
     }
   };
 
+  const handleProjectClick = (project: Project) => {
+    setSelectedProject(project);
+    setIsPopoverOpen(true);
+  };
+
   return (
     <section className="flex h-screen w-full flex-col items-center justify-center gap-4 overflow-hidden bg-white px-32 py-16 md:px-48">
       <motion.h2
@@ -75,7 +84,7 @@ export default function ProjectsSection() {
       </p>
 
       {/* Horizontal Scroll Container */}
-      <button
+      <div
         className="w-full cursor-grab overflow-x-auto overflow-y-hidden scroll-smooth pb-8 active:cursor-grabbing"
         onKeyDown={handleKeyDown}
         onMouseDown={handleMouseDown}
@@ -83,8 +92,8 @@ export default function ProjectsSection() {
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         ref={scrollContainerRef}
+        role="listbox"
         style={{ scrollBehavior: "smooth", scrollSnapType: "x mandatory" }}
-        type="button"
       >
         <div className="inline-flex gap-6">
           {projects.map((project, index) => (
@@ -92,7 +101,16 @@ export default function ProjectsSection() {
               className="group relative h-80 w-60 flex-shrink-0 cursor-pointer overflow-hidden bg-gray-100"
               initial={{ opacity: 0, y: 40 }}
               key={project.id}
+              onClick={() => handleProjectClick(project)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  handleProjectClick(project);
+                }
+              }}
+              role="option"
               style={{ scrollSnapAlign: "start" }}
+              suppressHydrationWarning
+              tabIndex={0}
               transition={{
                 duration: 0.3,
                 delay: index * ANIMATION_STAGGER_DELAY,
@@ -136,7 +154,7 @@ export default function ProjectsSection() {
             </motion.div>
           ))}
         </div>
-      </button>
+      </div>
 
       {/* Navigation Arrows */}
       <div className="mt-6 flex gap-4">
@@ -183,6 +201,13 @@ export default function ProjectsSection() {
           </svg>
         </button>
       </div>
+
+      {/* Project Popover */}
+      <ProjectPopover
+        isOpen={isPopoverOpen}
+        onClose={() => setIsPopoverOpen(false)}
+        project={selectedProject}
+      />
     </section>
   );
 }

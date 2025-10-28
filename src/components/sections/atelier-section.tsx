@@ -18,6 +18,7 @@ export default function AtelierSection() {
             alt="BFJ Arquitectos Atelier / Office"
             className="h-full w-full object-cover"
             fill
+            sizes="(min-width: 768px) 50vw, 100vw"
             src="/atelier.jpg"
           />
         </motion.div>

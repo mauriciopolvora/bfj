@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { useState } from "react";
 
 type Section = {
@@ -47,11 +48,19 @@ export default function Header({
       >
         <div className="flex items-center justify-between">
           <button
-            className="font-light text-xl tracking-tight transition-opacity hover:opacity-60"
+            aria-label="Go to Intro"
+            className="transition-opacity hover:opacity-60"
             onClick={() => handleNavClick(0)}
             type="button"
           >
-            BFJ
+            <Image
+              alt="BFJ logo"
+              className="h-6 w-auto"
+              height={24}
+              priority
+              src="/logo.png"
+              width={96}
+            />
           </button>
 
           <button

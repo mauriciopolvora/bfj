@@ -1,7 +1,7 @@
 "use client";
 
-import { publications } from "@/data/content";
 import { motion } from "framer-motion";
+import { publications } from "@/data/content";
 
 const FEATURED_PUBLICATIONS_LIMIT = 8;
 
