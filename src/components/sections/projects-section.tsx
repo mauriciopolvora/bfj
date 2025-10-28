@@ -1,5 +1,6 @@
 "use client";
 
+import FullProjectsListPopover from "@/components/full-projects-list-popover";
 import ProjectPopover from "@/components/project-popover";
 import type { Project } from "@/data/content";
 import { projects } from "@/data/content";
@@ -17,6 +18,7 @@ export default function ProjectsSection() {
   const [scrollLeft, setScrollLeft] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+  const [isFullListOpen, setIsFullListOpen] = useState(false);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!scrollContainerRef.current) {
@@ -73,7 +75,7 @@ export default function ProjectsSection() {
         transition={{ duration: 0.6 }}
         whileInView={{ opacity: 1, y: 0 }}
       >
-        Projectos / Projects
+        projectos / projects
       </motion.h2>
 
       <p className="mb-8 max-w-4xl font-light text-gray-600 text-lg">
@@ -156,49 +158,61 @@ export default function ProjectsSection() {
         </div>
       </div>
 
-      {/* Navigation Arrows */}
-      <div className="mt-6 flex gap-4">
+      {/* Navigation and Full List Button */}
+      <div className="mt-6 flex flex-col items-center gap-4">
+        <div className="flex gap-4">
+          <button
+            aria-label="Scroll projects left"
+            className="rounded-full border border-gray-300 p-2 transition-colors hover:bg-gray-100"
+            onClick={() => scroll("left")}
+            type="button"
+          >
+            <svg
+              className="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <title>Scroll left</title>
+              <path
+                d="M15 19l-7-7 7-7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+              />
+            </svg>
+          </button>
+          <button
+            aria-label="Scroll projects right"
+            className="rounded-full border border-gray-300 p-2 transition-colors hover:bg-gray-100"
+            onClick={() => scroll("right")}
+            type="button"
+          >
+            <svg
+              className="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <title>Scroll right</title>
+              <path
+                d="M9 5l7 7-7 7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+              />
+            </svg>
+          </button>
+        </div>
+
+        {/* Full List Button */}
         <button
-          aria-label="Scroll projects left"
-          className="rounded-full border border-gray-300 p-2 transition-colors hover:bg-gray-100"
-          onClick={() => scroll("left")}
+          className="group relative overflow-hidden font-light text-sm uppercase tracking-widest transition-colors hover:text-gray-600"
+          onClick={() => setIsFullListOpen(true)}
           type="button"
         >
-          <svg
-            className="h-6 w-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <title>Scroll left</title>
-            <path
-              d="M15 19l-7-7 7-7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-            />
-          </svg>
-        </button>
-        <button
-          aria-label="Scroll projects right"
-          className="rounded-full border border-gray-300 p-2 transition-colors hover:bg-gray-100"
-          onClick={() => scroll("right")}
-          type="button"
-        >
-          <svg
-            className="h-6 w-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <title>Scroll right</title>
-            <path
-              d="M9 5l7 7-7 7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-            />
-          </svg>
+          lista completa / full list
+          <span className="absolute bottom-0 left-0 h-[1px] w-full bg-black transition-transform group-hover:translate-x-full" />
         </button>
       </div>
 
@@ -207,6 +221,12 @@ export default function ProjectsSection() {
         isOpen={isPopoverOpen}
         onClose={() => setIsPopoverOpen(false)}
         project={selectedProject}
+      />
+
+      {/* Full Projects List Popover */}
+      <FullProjectsListPopover
+        isOpen={isFullListOpen}
+        onClose={() => setIsFullListOpen(false)}
       />
     </section>
   );

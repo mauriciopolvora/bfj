@@ -1,10 +1,14 @@
 "use client";
 
+import TeamPopover from "@/components/team-popover";
 import { atelierContent } from "@/data/content";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useState } from "react";
 
 export default function AtelierSection() {
+  const [isTeamPopoverOpen, setIsTeamPopoverOpen] = useState(false);
+
   return (
     <section className="section flex h-screen w-full items-center justify-center px-8 md:px-16">
       <div className="grid w-full max-w-7xl grid-cols-1 gap-12 md:grid-cols-2 md:gap-20">
@@ -37,6 +41,7 @@ export default function AtelierSection() {
           </p>
           <button
             className="group relative w-fit overflow-hidden font-light text-sm uppercase tracking-widest transition-colors hover:text-gray-600"
+            onClick={() => setIsTeamPopoverOpen(true)}
             type="button"
           >
             Conhecer a equipa / Meet the team
@@ -44,6 +49,12 @@ export default function AtelierSection() {
           </button>
         </motion.div>
       </div>
+
+      {/* Team Popover */}
+      <TeamPopover
+        isOpen={isTeamPopoverOpen}
+        onClose={() => setIsTeamPopoverOpen(false)}
+      />
     </section>
   );
 }

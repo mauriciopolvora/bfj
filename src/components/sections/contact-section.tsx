@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { contactInfo } from "@/data/content";
+import { motion } from "framer-motion";
 
 export default function ContactSection() {
   return (
@@ -14,7 +14,7 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
           >
             <h2 className="mb-8 font-light text-5xl md:text-6xl">
-              Contactos / Contact
+              contactos / contacts
             </h2>
             <div className="space-y-6">
               <div>
@@ -92,10 +92,10 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
           >
             <div className="font-light text-gray-500 text-xs">
-              <p>
+              {/* <p>
                 © {new Date().getFullYear()} BFJ Arquitectos. All rights
                 reserved
-              </p>
+              </p> */}
             </div>
           </motion.div>
         </div>

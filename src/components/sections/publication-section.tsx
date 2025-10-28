@@ -1,11 +1,16 @@
 "use client";
 
-import { motion } from "framer-motion";
+import PublicationsPopover from "@/components/publications-popover";
 import { publications } from "@/data/content";
+import { motion } from "framer-motion";
+import { useState } from "react";
 
 const FEATURED_PUBLICATIONS_LIMIT = 8;
 
 export default function PublicationsSection() {
+  const [isPublicationsPopoverOpen, setIsPublicationsPopoverOpen] =
+    useState(false);
+
   return (
     <section className="section flex h-screen w-full items-center justify-center px-8 md:px-16">
       <div className="w-full max-w-7xl">
@@ -16,7 +21,7 @@ export default function PublicationsSection() {
           whileInView={{ opacity: 1, y: 0 }}
         >
           <h2 className="mb-20 font-light text-5xl md:text-6xl">
-            Publicações / Publications
+            publicações / publications
           </h2>
           <div className="max-h-100 max-w-5xl space-y-6 overflow-y-auto pr-4">
             {publications.slice(0, FEATURED_PUBLICATIONS_LIMIT).map((pub) => (
@@ -71,6 +76,7 @@ export default function PublicationsSection() {
           <motion.button
             className="group relative mt-12 overflow-hidden font-light text-sm uppercase tracking-widest transition-colors hover:text-gray-600"
             initial={{ opacity: 0 }}
+            onClick={() => setIsPublicationsPopoverOpen(true)}
             transition={{ duration: 0.6, delay: 0.4 }}
             type="button"
             whileInView={{ opacity: 1 }}
@@ -80,6 +86,12 @@ export default function PublicationsSection() {
           </motion.button>
         </div>
       </div>
+
+      {/* Publications Popover */}
+      <PublicationsPopover
+        isOpen={isPublicationsPopoverOpen}
+        onClose={() => setIsPublicationsPopoverOpen(false)}
+      />
     </section>
   );
 }
