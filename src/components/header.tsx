@@ -42,7 +42,7 @@ export default function Header({
     <>
       <motion.header
         animate={{ y: isVisible ? 0 : HEADER_HIDE_OFFSET }}
-        className="fixed top-0 right-0 left-0 z-40 bg-white px-16 py-8 md:px-32 md:py-10"
+        className="fixed top-0 right-0 left-0 z-40 bg-white px-4 py-4 sm:px-8 sm:py-6 md:px-16 md:py-8 lg:px-32 lg:py-10"
         initial={{ y: HEADER_HIDE_OFFSET }}
         transition={{ duration: 0.4 }}
       >
@@ -55,7 +55,7 @@ export default function Header({
           >
             <Image
               alt="BFJ logo"
-              className="h-6 w-auto"
+              className="h-5 w-auto sm:h-6"
               height={24}
               priority
               src="/logo.png"

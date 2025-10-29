@@ -5,28 +5,30 @@ import { motion } from "framer-motion";
 
 export default function ContactSection() {
   return (
-    <section className="section flex h-screen w-full items-center justify-center px-8 md:px-16">
+    <section className="section flex min-h-screen w-full items-center justify-center px-4 py-12 sm:px-6 md:h-screen md:px-8 lg:px-16">
       <div className="w-full max-w-7xl">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-20">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 md:gap-12 lg:gap-20">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             transition={{ duration: 0.8 }}
             whileInView={{ opacity: 1, y: 0 }}
           >
-            <h2 className="mb-8 font-light text-5xl md:text-6xl">
+            <h2 className="mb-4 font-light text-2xl sm:mb-6 sm:text-3xl md:mb-8 md:text-5xl lg:text-6xl">
               contactos / contacts
             </h2>
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <div>
-                <h3 className="mb-4 font-medium text-lg">BFJ Arquitectos</h3>
+                <h3 className="mb-2 font-medium text-sm sm:mb-3 sm:text-base md:text-lg">
+                  BFJ Arquitectos
+                </h3>
               </div>
 
               <div>
-                <p className="mb-1 font-light text-gray-600 text-sm uppercase tracking-widest">
+                <p className="mb-1 font-light text-gray-600 text-xs uppercase tracking-widest sm:text-xs md:text-sm">
                   Morada / Address
                 </p>
                 <a
-                  className="block font-light text-base transition-opacity hover:opacity-60"
+                  className="block font-light text-sm transition-opacity hover:opacity-60 sm:text-base"
                   href={`https://maps.google.com/?q=${encodeURIComponent(contactInfo.address)}`}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -36,11 +38,11 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <p className="mb-1 font-light text-gray-600 text-sm uppercase tracking-widest">
+                <p className="mb-1 font-light text-gray-600 text-xs uppercase tracking-widest sm:text-xs md:text-sm">
                   Telefone / Phone
                 </p>
                 <a
-                  className="block font-light text-base transition-opacity hover:opacity-60"
+                  className="block font-light text-sm transition-opacity hover:opacity-60 sm:text-base"
                   href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
                 >
                   {contactInfo.phone}
@@ -48,11 +50,11 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <p className="mb-1 font-light text-gray-600 text-sm uppercase tracking-widest">
+                <p className="mb-1 font-light text-gray-600 text-xs uppercase tracking-widest sm:text-xs md:text-sm">
                   Email
                 </p>
                 <a
-                  className="block font-light text-base transition-opacity hover:opacity-60"
+                  className="block font-light text-sm transition-opacity hover:opacity-60 sm:text-base"
                   href={`mailto:${contactInfo.email}`}
                 >
                   {contactInfo.email}
@@ -60,8 +62,8 @@ export default function ContactSection() {
               </div>
 
               {contactInfo.instagram && (
-                <div className="pt-4">
-                  <p className="mb-2 font-light text-gray-600 text-sm uppercase tracking-widest">
+                <div className="pt-2 sm:pt-4">
+                  <p className="mb-2 font-light text-gray-600 text-xs uppercase tracking-widest sm:text-xs md:text-sm">
                     Redes Sociais / Social Media
                   </p>
                   <a
@@ -71,7 +73,7 @@ export default function ContactSection() {
                     target="_blank"
                   >
                     <svg
-                      className="h-6 w-6"
+                      className="h-5 w-5 sm:h-6 sm:w-6"
                       fill="currentColor"
                       viewBox="0 0 24 24"
                     >
@@ -91,7 +93,7 @@ export default function ContactSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             whileInView={{ opacity: 1, y: 0 }}
           >
-            <div className="font-light text-gray-500 text-xs">
+            <div className="font-light text-gray-500 text-xs sm:text-xs">
               {/* <p>
                 © {new Date().getFullYear()} BFJ Arquitectos. All rights
                 reserved

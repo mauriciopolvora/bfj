@@ -10,8 +10,8 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="flex h-screen w-full items-center justify-center overflow-hidden bg-white">
-      <div className="flex flex-col items-center gap-12">
+    <section className="flex min-h-screen w-full items-center justify-center overflow-hidden bg-white px-4 py-16 sm:px-8 md:h-screen">
+      <div className="flex flex-col items-center gap-8 sm:gap-12">
         <motion.div
           animate={{ opacity: 1, scale: 1 }}
           className="text-center"
@@ -23,8 +23,8 @@ export default function HeroSection() {
             height={100}
             priority
             src="/logo.png"
-            style={{ height: "auto" }}
-            width={600}
+            style={{ height: "auto", maxWidth: "90vw" }}
+            width={300}
           />
         </motion.div>
 

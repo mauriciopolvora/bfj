@@ -52,8 +52,8 @@ export default function FullPageScroll() {
         sections={sections}
       />
 
-      {/* Navigation Dots */}
-      <nav className="-translate-y-1/2 fixed top-1/2 right-8 z-30">
+      {/* Navigation Dots - Hidden on mobile */}
+      <nav className="-translate-y-1/2 fixed top-1/2 right-8 z-30 hidden md:block">
         <ul className="flex flex-col gap-4">
           {sections.map((section, index) => (
             <li key={section.id}>
@@ -77,12 +77,12 @@ export default function FullPageScroll() {
       </nav>
 
       <div
-        className="h-screen snap-y snap-mandatory overflow-y-scroll"
+        className="h-screen snap-y snap-mandatory overflow-y-scroll md:snap-mandatory"
         id="scroll-container"
       >
         {sections.map((section) => (
           <section
-            className="h-screen snap-start snap-always"
+            className="min-h-screen snap-start snap-always md:h-screen"
             id={section.id}
             key={section.id}
           >

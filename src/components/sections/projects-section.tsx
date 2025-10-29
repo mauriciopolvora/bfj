@@ -68,9 +68,9 @@ export default function ProjectsSection() {
   };
 
   return (
-    <section className="flex h-screen w-full flex-col items-center justify-center gap-4 overflow-hidden bg-white px-32 py-16 md:px-48">
+    <section className="flex min-h-screen w-full flex-col items-center justify-center gap-4 overflow-hidden bg-white px-4 py-12 sm:px-8 md:h-screen md:px-16 lg:px-32 lg:py-16">
       <motion.h2
-        className="mb-4 font-light text-5xl md:text-6xl"
+        className="mb-2 font-light text-3xl sm:mb-4 sm:text-4xl md:mb-4 md:text-5xl lg:text-6xl"
         initial={{ opacity: 0, y: 20 }}
         transition={{ duration: 0.6 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -78,16 +78,16 @@ export default function ProjectsSection() {
         projectos / projects
       </motion.h2>
 
-      <p className="mb-8 max-w-4xl font-light text-gray-600 text-lg">
+      <p className="mb-4 max-w-4xl text-center font-light text-gray-600 text-sm sm:mb-6 sm:text-base md:mb-8 md:text-lg">
         208 projetos realizados, 182 construídos.
       </p>
-      <p className="mb-8 max-w-4xl font-light text-gray-600 text-lg">
+      <p className="mb-4 max-w-4xl text-center font-light text-gray-600 text-sm sm:mb-6 sm:text-base md:mb-8 md:text-lg">
         Uma seleção dos nossos trabalhos mais recentes e relevantes.
       </p>
 
-      {/* Horizontal Scroll Container */}
+      {/* Mobile: Vertical Grid, Desktop: Horizontal Scroll */}
       <div
-        className="w-full cursor-grab overflow-x-auto overflow-y-hidden scroll-smooth pb-8 active:cursor-grabbing"
+        className="w-full overflow-x-auto scroll-smooth md:overflow-x-auto md:pb-8"
         onKeyDown={handleKeyDown}
         onMouseDown={handleMouseDown}
         onMouseLeave={handleMouseUp}
@@ -95,12 +95,12 @@ export default function ProjectsSection() {
         onMouseUp={handleMouseUp}
         ref={scrollContainerRef}
         role="listbox"
-        style={{ scrollBehavior: "smooth", scrollSnapType: "x mandatory" }}
+        style={{ scrollBehavior: "smooth" }}
       >
-        <div className="inline-flex gap-6">
+        <div className="grid w-full grid-cols-2 gap-3 sm:gap-4 md:inline-flex md:gap-6">
           {projects.map((project, index) => (
             <motion.div
-              className="group relative h-80 w-60 flex-shrink-0 cursor-pointer overflow-hidden bg-gray-100"
+              className="group relative h-48 w-full flex-shrink-0 cursor-pointer overflow-hidden bg-gray-100 sm:h-56 md:h-80 md:w-60"
               initial={{ opacity: 0, y: 40 }}
               key={project.id}
               onClick={() => handleProjectClick(project)}
@@ -110,7 +110,6 @@ export default function ProjectsSection() {
                 }
               }}
               role="option"
-              style={{ scrollSnapAlign: "start" }}
               suppressHydrationWarning
               tabIndex={0}
               transition={{
@@ -129,26 +128,26 @@ export default function ProjectsSection() {
                     onError={() => {
                       // Silently handle image load errors
                     }}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 240px"
+                    sizes="(max-width: 640px) 45vw, (max-width: 768px) 50vw, (max-width: 1200px) 30vw, 240px"
                     src={project.image}
                   />
                 ) : null}
                 <div className="absolute inset-0 bg-black/40 transition-opacity group-hover:bg-black/60" />
-                <div className="absolute inset-0 flex flex-col justify-between p-4 text-white">
+                <div className="absolute inset-0 flex flex-col justify-between p-2 text-white sm:p-3 md:p-4">
                   <div>
-                    <h3 className="mb-2 line-clamp-2 font-medium text-sm tracking-tight">
+                    <h3 className="mb-1 line-clamp-2 font-medium text-xs tracking-tight sm:mb-2 sm:text-sm">
                       {project.title}
                     </h3>
-                    <p className="font-light text-xs opacity-90">
+                    <p className="font-light text-xs opacity-90 sm:text-xs">
                       {project.location}
                     </p>
                     {project.images && (
-                      <p className="mt-1 font-light text-xs opacity-90">
+                      <p className="mt-1 font-light text-xs opacity-90 sm:text-xs">
                         {project.images} fotos
                       </p>
                     )}
                   </div>
-                  <div className="font-light text-2xl opacity-50">
+                  <div className="font-light text-lg opacity-50 sm:text-xl md:text-2xl">
                     {String(index + 1).padStart(2, "0")}
                   </div>
                 </div>
@@ -159,8 +158,8 @@ export default function ProjectsSection() {
       </div>
 
       {/* Navigation and Full List Button */}
-      <div className="mt-6 flex flex-col items-center gap-4">
-        <div className="flex gap-4">
+      <div className="mt-4 flex flex-col items-center gap-3 md:mt-6 md:gap-4">
+        <div className="hidden gap-4 md:flex">
           <button
             aria-label="Scroll projects left"
             className="rounded-full border border-gray-300 p-2 transition-colors hover:bg-gray-100"
@@ -206,14 +205,17 @@ export default function ProjectsSection() {
         </div>
 
         {/* Full List Button */}
-        <button
-          className="group relative overflow-hidden font-light text-sm uppercase tracking-widest transition-colors hover:text-gray-600"
+        <motion.button
+          className="group relative overflow-hidden font-light text-xs uppercase tracking-widest transition-colors hover:text-gray-600 sm:text-sm"
+          initial={{ opacity: 0 }}
           onClick={() => setIsFullListOpen(true)}
+          transition={{ duration: 0.6, delay: 0.4 }}
           type="button"
+          whileInView={{ opacity: 1 }}
         >
           lista completa / full list
           <span className="absolute bottom-0 left-0 h-[1px] w-full bg-black transition-transform group-hover:translate-x-full" />
-        </button>
+        </motion.button>
       </div>
 
       {/* Project Popover */}
