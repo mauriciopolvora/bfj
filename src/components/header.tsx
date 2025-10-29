@@ -19,11 +19,11 @@ const MENU_ANIMATION_DELAY = 0.1;
 const HEADER_HIDE_OFFSET = -100;
 
 const menuLabels: Record<string, string> = {
-  hero: "Intro",
-  projects: "Architecture",
-  atelier: "Atelier",
-  publications: "Publications",
-  contact: "Contact",
+  hero: "bfj",
+  projects: "projetos / projects",
+  atelier: "atelier / atelier",
+  publications: "publicações / publications",
+  contact: "contact / contacto",
 };
 
 export default function Header({
