@@ -1,5 +1,6 @@
 "use client";
 
+import CloseButton from "@/components/close-button";
 import { collaborators, teamMembers } from "@/data/content";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
@@ -8,12 +9,6 @@ import { useEffect } from "react";
 type TeamPopoverProps = {
   isOpen: boolean;
   onClose: () => void;
-};
-
-// Map team member names to their image paths
-const teamImages: Record<string, string> = {
-  "Francisco Amaral Pólvora": "/fap01.jpg",
-  "José Amaral Pólvora": "/jam01.jpg",
 };
 
 export default function TeamPopover({ isOpen, onClose }: TeamPopoverProps) {
@@ -68,27 +63,7 @@ export default function TeamPopover({ isOpen, onClose }: TeamPopoverProps) {
                     BFJ Arquitectos
                   </p>
                 </div>
-                <button
-                  aria-label="Close"
-                  className="rounded-full p-2 transition-colors hover:bg-gray-100"
-                  onClick={onClose}
-                  type="button"
-                >
-                  <svg
-                    className="h-6 w-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <title>Close</title>
-                    <path
-                      d="M6 18L18 6M6 6l12 12"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                    />
-                  </svg>
-                </button>
+                <CloseButton onClick={onClose} />
               </div>
 
               {/* Scrollable Content */}
@@ -100,13 +75,13 @@ export default function TeamPopover({ isOpen, onClose }: TeamPopoverProps) {
                       {/* Image */}
                       <div className="flex-shrink-0">
                         <div className="relative h-64 w-48 overflow-hidden rounded-lg bg-gray-100">
-                          {teamImages[member.name] && (
+                          {member.image && (
                             <Image
                               alt={member.name}
                               className="h-full w-full object-cover"
                               fill
                               sizes="192px"
-                              src={teamImages[member.name]}
+                              src={member.image}
                             />
                           )}
                         </div>

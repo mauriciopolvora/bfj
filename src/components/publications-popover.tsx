@@ -1,5 +1,6 @@
 "use client";
 
+import CloseButton from "@/components/close-button";
 import { publications } from "@/data/content";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
@@ -48,7 +49,7 @@ export default function PublicationsPopover({
           {/* Popover */}
           <motion.div
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            className="-translate-x-1/2 -translate-y-1/2 fixed top-1/2 left-1/2 z-50 h-[90vh] w-full max-w-5xl overflow-hidden rounded-lg bg-white"
+            className="-translate-x-1/2 -translate-y-1/2 fixed top-1/2 left-1/2 z-50 h-[90vh] w-full max-w-7xl overflow-hidden rounded-lg bg-white"
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.3 }}
@@ -64,27 +65,7 @@ export default function PublicationsPopover({
                     BFJ Arquitectos
                   </p>
                 </div>
-                <button
-                  aria-label="Close"
-                  className="rounded-full p-2 transition-colors hover:bg-gray-100"
-                  onClick={onClose}
-                  type="button"
-                >
-                  <svg
-                    className="h-6 w-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <title>Close</title>
-                    <path
-                      d="M6 18L18 6M6 6l12 12"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                    />
-                  </svg>
-                </button>
+                <CloseButton onClick={onClose} />
               </div>
 
               {/* Scrollable Content */}

@@ -1,15 +1,17 @@
 "use client";
 
-import FullProjectsListPopover from "@/components/full-projects-list-popover";
-import ProjectPopover from "@/components/project-popover";
-import type { Project } from "@/data/content";
-import { projects } from "@/data/content";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useRef, useState } from "react";
-
-const ANIMATION_STAGGER_DELAY = 0.02;
-const DRAG_MULTIPLIER = 1.5;
+import FullProjectsListPopover from "@/components/full-projects-list-popover";
+import ProjectPopover from "@/components/project-popover";
+import {
+  ANIMATION_STAGGER_DELAY,
+  DRAG_MULTIPLIER,
+  SCROLL_AMOUNT,
+} from "@/constants";
+import type { Project } from "@/data/content";
+import { projects } from "@/data/content";
 
 export default function ProjectsSection() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -47,9 +49,8 @@ export default function ProjectsSection() {
     if (!scrollContainerRef.current) {
       return;
     }
-    const scrollAmount = 600;
     scrollContainerRef.current.scrollBy({
-      left: direction === "left" ? -scrollAmount : scrollAmount,
+      left: direction === "left" ? -SCROLL_AMOUNT : SCROLL_AMOUNT,
       behavior: "smooth",
     });
   };
@@ -120,7 +121,7 @@ export default function ProjectsSection() {
             >
               <div className="relative h-full w-full">
                 {/* Background Image */}
-                {project.image && !project.image.endsWith("/images") ? (
+                {project.image ? (
                   <Image
                     alt={project.title}
                     className="h-full w-full object-cover"

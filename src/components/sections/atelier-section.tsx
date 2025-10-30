@@ -1,10 +1,10 @@
 "use client";
 
-import TeamPopover from "@/components/team-popover";
-import { atelierContent } from "@/data/content";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
+import TeamPopover from "@/components/team-popover";
+import { atelierContent } from "@/data/content";
 
 export default function AtelierSection() {
   const [isTeamPopoverOpen, setIsTeamPopoverOpen] = useState(false);

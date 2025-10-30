@@ -1,5 +1,6 @@
 "use client";
 
+import { SCROLL_CONTAINER_ID } from "@/constants";
 import { useEffect, useState } from "react";
 import Header from "./header";
 import AtelierSection from "./sections/atelier-section";
@@ -21,7 +22,7 @@ export default function FullPageScroll() {
   ];
 
   useEffect(() => {
-    const container = document.getElementById("scroll-container");
+    const container = document.getElementById(SCROLL_CONTAINER_ID);
     if (!container) {
       return;
     }
@@ -40,8 +41,15 @@ export default function FullPageScroll() {
   }, []);
 
   const scrollToSection = (index: number) => {
-    const section = document.getElementById(sections[index].id);
-    section?.scrollIntoView({ behavior: "smooth" });
+    const container = document.getElementById(SCROLL_CONTAINER_ID);
+    if (!container) {
+      return;
+    }
+    const sectionHeight = window.innerHeight;
+    container.scrollTo({
+      top: index * sectionHeight,
+      behavior: "smooth",
+    });
   };
 
   return (
@@ -78,16 +86,16 @@ export default function FullPageScroll() {
 
       <div
         className="h-screen snap-y snap-mandatory overflow-y-scroll md:snap-mandatory"
-        id="scroll-container"
+        id={SCROLL_CONTAINER_ID}
       >
         {sections.map((section) => (
-          <section
+          <div
             className="min-h-screen snap-start snap-always md:h-screen"
             id={section.id}
             key={section.id}
           >
             <section.component />
-          </section>
+          </div>
         ))}
       </div>
     </>

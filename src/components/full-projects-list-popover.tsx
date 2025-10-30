@@ -1,8 +1,9 @@
 "use client";
 
-import { allProjectsByYear } from "@/data/content";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
+import CloseButton from "@/components/close-button";
+import { allProjectsByYear } from "@/data/content";
 
 type FullProjectsListPopoverProps = {
   isOpen: boolean;
@@ -64,27 +65,7 @@ export default function FullProjectsListPopover({
                     208 projetos realizados, 182 construídos
                   </p>
                 </div>
-                <button
-                  aria-label="Close"
-                  className="rounded-full p-2 transition-colors hover:bg-gray-100"
-                  onClick={onClose}
-                  type="button"
-                >
-                  <svg
-                    className="h-6 w-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <title>Close</title>
-                    <path
-                      d="M6 18L18 6M6 6l12 12"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                    />
-                  </svg>
-                </button>
+                <CloseButton onClick={onClose} />
               </div>
 
               {/* Scrollable Content */}

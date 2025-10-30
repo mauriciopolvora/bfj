@@ -1,7 +1,7 @@
 "use client";
 
-import { contactInfo } from "@/data/content";
 import { motion } from "framer-motion";
+import { contactInfo } from "@/data/content";
 
 export default function ContactSection() {
   return (

@@ -1,11 +1,10 @@
 "use client";
 
-import PublicationsPopover from "@/components/publications-popover";
-import { publications } from "@/data/content";
 import { motion } from "framer-motion";
 import { useState } from "react";
-
-const FEATURED_PUBLICATIONS_LIMIT = 8;
+import PublicationsPopover from "@/components/publications-popover";
+import { FEATURED_PUBLICATIONS_LIMIT } from "@/constants";
+import { publications } from "@/data/content";
 
 export default function PublicationsSection() {
   const [isPublicationsPopoverOpen, setIsPublicationsPopoverOpen] =

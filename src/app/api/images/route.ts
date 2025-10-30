@@ -1,7 +1,7 @@
-import type { NextRequest } from "next/server";
-import { NextResponse } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 
 const THUMBNAIL_PATTERNS = ["_thumb", "_mini", "_x_thumb", "_y_thumb"];
 const REMOVE_LEADING_SLASH_REGEX = /^\//;

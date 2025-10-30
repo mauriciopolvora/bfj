@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
+import { HEADER_HIDE_OFFSET, MENU_ANIMATION_DELAY } from "@/constants";
 
 type Section = {
   id: string;
@@ -14,9 +15,6 @@ type HeaderProps = {
   onNavigate: (index: number) => void;
   sections: Section[];
 };
-
-const MENU_ANIMATION_DELAY = 0.1;
-const HEADER_HIDE_OFFSET = -100;
 
 const menuLabels: Record<string, string> = {
   hero: "bfj",
